@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Steel Sword v138</title>
+<title>Steel Sword v140</title>
 <style>
 *{box-sizing:border-box}
 body{font-family:sans-serif;background:#110f14;color:#ede7de;display:flex;justify-content:center;padding:20px;margin:0;font-size:clamp(16px,1.25vw,19px)}
@@ -126,6 +126,7 @@ function buildUI(){
   app.append(mb,top,r3,mU,mS);
   Array.of(mU,mS).forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeMod()}));
 }
+  
 const queuedSword=()=>mode==="classic"?SWORDS.at(2):(SWORDS.find(s=>s.id===nextSwordId&&lvl>=s.lv)||SWORDS.at(0));
 const perk=r=>mode==="enh"&&lvl>=r,hasTrain=id=>mode==="enh"&&bought.has(id),maxPts=()=>rar.m,maxTier=()=>5+(perk(100)?1:0)+(hasTrain("gm")?1:0);
 const canSwap=sk=>st.some(x=>x.id!==sk&&(x.exo?x.v>0:x.v>1));
@@ -143,11 +144,13 @@ function turnIn(){if(!canTurnIn())return;task.done++;log("Contract Progress: Del
 function setMode(m){mode=m;document.body.classList.toggle("classic",m==="classic");G("mClassic").classList.toggle("act",m==="classic");G("mEnh").classList.toggle("act",m==="enh");closeMod();craft(0)}
 function addXp(a){if(mode!=="enh")return;if(a>0&&hasTrain("xp"))a=Math.max(1,Math.round(a*1.02));lastXp=a;if(a>0&&100>lvl){xp+=a;while(100>lvl&&xp>=xpReq(lvl+1)){lvl++;log("Level Up! Enhancement lvl: "+lvl,"#d4af37")}if(lvl>=100)xp=xpReq(100)}}
 function getOdds(tot,isExo,v4,over,sk,t3){let mx=maxPts(),b=rar.l,ld=Math.min(Math.max((tot-b)/(mx-b),0),1),cs=isExo?.34-ld*.28:.68-ld*.64,ns=isExo?.24-ld*.06:.2+ld*.24-ld*ld*.26;if(tot>=mx){cs=isExo?.06:.03;ns=isExo?.18:.15}if(v4){cs*=.5;ns*=.7}if(over){cs*=.5;ns*=.65}cs=Math.max(over?.01:.02,cs);ns=Math.max(.06,Math.min(ns,.95-cs));if(ld>.35&&cs>=ns)ns=Math.min(.95-cs,cs+.06);let a=Math.round(cs*100),c=Math.round(ns*100);let sw=(perk(20)?5:0)+(hasTrain("cs")?5:0);if(sw)c+=Math.min(sw,100-a-c);if(t3){a=Math.max(1,Math.round(a/3));c=Math.max(1,Math.round(c/3))}if(!canSwap(sk))c=0;return{a,b:c,c:100-a-c}}
-function craft(c){used=0;activeSword=queuedSword();let r=Math.random()*100;for(let x of RAR){if(x.w>r){rar=x;break}r-=x.w}let pk=shf(Array.from(P)).slice(0,rar.l);st=pk.map((n,i)=>({id:"s"+i,n,v:rnd(1,2),exo:0,c:0}));let es=G("esel");es.innerHTML="";es.appendChild(el("option","","Select",{value:"",disabled:"true",selected:"true"}));P.filter(n=>!pk.includes(n)).sort().forEach(n=>es.appendChild(el("option","",n,{value:n})));if(c){gn.clear();lastXp=0;G("log").innerHTML=""}log("Crafted "+activeSword.n+", "+rar.n,rar.c);render()}
+const craftTier=()=>{let r=Math.random()*100;return 35>r?1:68>r?2:90>r?3:4};
+function craft(c){used=0;activeSword=queuedSword();let r=Math.random()*100;for(let x of RAR){if(x.w>r){rar=x;break}r-=x.w}let pk=shf(Array.from(P)).slice(0,rar.l);st=pk.map((n,i)=>({id:"s"+i,n,v:craftTier(),exo:0,c:0}));let keep=null;if(rar.n==="Legendary"){keep=st.find(s=>s.v>=4)||st.at(rnd(0,st.length-1));if(4>keep.v)keep.v=.25>Math.random()?5:4}let cap=rar.m-2;while(sum()>cap){let pool=st.filter(s=>s.v>1&&(s!==keep||s.v>4));if(!pool.length)pool=st.filter(s=>s.v>1);if(!pool.length)break;pool.at(rnd(0,pool.length-1)).v--}let es=G("esel");es.innerHTML="";es.appendChild(el("option","","Select",{value:"",disabled:"true",selected:"true"}));P.filter(n=>!pk.includes(n)).sort().forEach(n=>es.appendChild(el("option","",n,{value:n})));if(c){gn.clear();lastXp=0;G("log").innerHTML=""}log("Crafted "+activeSword.n+", "+rar.n,rar.c);render()}
 function salvage(){salvaged++;gn.clear();let p=Array.of(),sxp=rar.xp,hadExo=st.some(s=>s.exo),dbl=hasTrain("ss")&&.05>Math.random(),dm=activeSword.dust;st.forEach(s=>{if(s.v>0){let y=perk(10)?1:0;for(let i=0;s.v>i;i++)y+=rnd(rar.lo,rar.hi);y=Math.max(1,Math.round(y*dm));if(dbl)y*=2;bag.set(s.n,bag.get(s.n)+y);gn.set(s.n,y);p.push("+"+y+" "+s.n)}});if(hadExo&&perk(50)&&.2>Math.random()){bag.set("Binding Sigil",bag.get("Binding Sigil")+1);p.push("+1 Binding Sigil")}log("Salvaged"+(dbl?" (2x!)":"")+": "+(p.join(", ")||"None"),"#fff");craft(0);addXp(sxp);render()}
 function drain(h,sk){let lost=new Map(),ew=perk(75)?5:10;for(let i=0;h>i;i++){let pool=st.filter(x=>x.id!==sk&&(x.exo?x.v>0:x.v>1));if(!pool.length)break;let w=pool.map(x=>x.exo?ew:x.v>=5?4:1),r=Math.random()*w.reduce((a,b)=>a+b,0),pk=pool.at(0);for(let j=0;pool.length>j;j++){if(w.at(j)>r){pk=pool.at(j);break}r-=w.at(j)}pk.v--;pk.c--;lost.set(pk.n,(lost.get(pk.n)||0)+1)}st=st.filter(s=>!s.exo||s.v>0);let dr=Array.from(lost.entries()).map(e=>"-"+fmt(e.at(0),e.at(1))+" "+e.at(0));return dr.length?" ("+dr.join(", ")+")":""}
 function mage(id,p){let s=st.find(x=>x.id===id),tot=sum(),mx=maxPts(),mt=maxTier();if(!s||s.exo||p>bag.get(s.n)||s.v+p>mt)return;st.forEach(x=>x.c=0);gn.clear();bag.set(s.n,bag.get(s.n)-p);used+=p;totUsed+=p;let od=getOdds(tot,0,s.v>=4,s.v+p>=6,s.id,p===3),o="("+od.a+"%/"+od.b+"%/"+od.c+"%)",r=Math.random(),ld=Math.min(Math.max((tot-rar.l)/(mx-rar.l),0),1),bx=(p===3?10:3)*Math.min(5,1+ld*4+(p===1&&s.v>=4?.75:0));if(od.a/100>r){s.v+=p;s.c=p;addXp(Math.round(bx*3));log("[Success] +"+fmt(s.n,p)+" "+s.n,"#7ee081",o)}else if(od.b>0&&(od.a+od.b)/100>r){s.v+=p;s.c=p;addXp(Math.round(bx));log("[Swap] +"+fmt(s.n,p)+" "+s.n+drain(p,s.id),"#fff",o)}else{addXp(0);log("[Fail] +"+fmt(s.n,p)+" "+s.n+drain(p,s.id),"#ff7675",o)}render()}
 function exo(){let n=G("esel").value,cost=perk(30)?1:2;if(st.some(s=>s.exo)||!n||cost>bag.get(n)||1>bag.get("Binding Sigil"))return;let tot=sum(),mx=maxPts();st.forEach(x=>x.c=0);gn.clear();bag.set(n,bag.get(n)-cost);bag.set("Binding Sigil",bag.get("Binding Sigil")-1);used+=cost;totUsed+=cost;let od=getOdds(tot,1,0,0,"exo",0),o="("+od.a+"%/"+od.b+"%/"+od.c+"%)",r=Math.random(),ld=Math.min(Math.max((tot-rar.l)/(mx-rar.l),0),1),bx=6*(1+ld*4);if(od.a/100>r){st.push({id:"exo",n,v:2,exo:1,c:2});addXp(Math.round(bx*3));log("[Success] EXO +"+fmt(n,2)+" "+n,"#7ee081",o)}else if(od.b>0&&(od.a+od.b)/100>r){st.push({id:"exo",n,v:2,exo:1,c:2});addXp(Math.round(bx));log("[Swap] EXO +"+fmt(n,2)+" "+n+drain(3,"exo"),"#fff",o)}else{addXp(0);log("[Fail] Exo "+n+drain(3,""),"#ff7675",o)}render()}
+
 function render(){
   let cur=sum(),mx=maxPts(),mn=rar.l,mt=maxTier(),ti=G("ititle"),qsw=queuedSword(),dbg=document.body.classList.contains("dbg");
   G("dbgTog").checked=dbg;G("wcoins").textContent=G("scoins").textContent=coins;G("wname").textContent=activeSword.n;G("wicon").style.color=activeSword.col;
@@ -159,7 +162,7 @@ function render(){
   ti.textContent=rar.n;ti.style.color=ti.style.borderColor=G("wicon").style.borderColor=rar.c;G("sum").textContent=cur;G("maxp").textContent=mx;
   let cf=xpReq(lvl),nf=lvl>=100?cf:xpReq(lvl+1),pct=lvl>=100?100:Math.min(100,Math.max(0,Math.round(((xp-cf)/(nf-cf))*100)));
   G("xpg").textContent=lastXp>0?"+"+lastXp.toLocaleString()+" XP":"";G("lvltxt").textContent="Enhancement lvl: "+lvl;G("xpfill").style.width=pct+"%";G("lvlbox").title=lvl>=100?"Max Level (100)":xp.toLocaleString()+" / "+nf.toLocaleString()+" XP";
-  let di=G("dinfo");di.innerHTML="";let ds=el("div","dstat");ds.append(document.createTextNode("Runes: "),el("b","",used),document.createTextNode(" (Total: "),el("b","",totUsed),document.createTextNode(") | Salvaged: "),el("b","",salvaged));if(mode==="enh")ds.append(document.createTextNode(" | XP: "),el("b","",xp.toLocaleString()+" / "+nf.toLocaleString()));di.append(ds,document.createTextNode("v138 — Renamed Warden Training level labels to 'Level' and 'Requires level X'"));
+  let di=G("dinfo");di.innerHTML="";let ds=el("div","dstat");ds.append(document.createTextNode("Runes: "),el("b","",used),document.createTextNode(" (Total: "),el("b","",totUsed),document.createTextNode(") | Salvaged: "),el("b","",salvaged));if(mode==="enh")ds.append(document.createTextNode(" | XP: "),el("b","",xp.toLocaleString()+" / "+nf.toLocaleString()));di.append(ds,document.createTextNode("v140 — Legendary T5 craft odds raised to 25%; crafted points capped at max - 2"));
   let t=Math.min(Math.max((cur-mn)/Math.max(mx-1-mn,1),0),1),h=.5>t?130-t*204:28-(t-.5)*56,col="hsl("+Math.round(h)+","+Math.round(68+t*22)+"%,50%)",pips=G("pips");pips.innerHTML="";
   for(let i=0;Math.max(mx,cur)>i;i++){let p=el("div","pip");if(cur>i){if(cur>=mx)p.classList.add("gold");else p.style.background=p.style.borderColor=col}pips.appendChild(p)}
   let en=G("esel").value,exL=en?bag.get(en):0,sl=bag.get("Binding Sigil"),ec=perk(30)?1:2,eo=getOdds(cur,1,0,0,"exo",0);
@@ -173,7 +176,6 @@ buildUI();setInterval(tick,1000);newTask(0);craft(1);
 </script>
 </body>
 </html>
-
 
 
 
