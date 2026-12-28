@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Steel Sword v131</title>
+<title>Steel Sword v138</title>
 <style>
 *{box-sizing:border-box}
 body{font-family:sans-serif;background:#110f14;color:#ede7de;display:flex;justify-content:center;padding:20px;margin:0;font-size:clamp(16px,1.25vw,19px)}
@@ -23,14 +23,14 @@ body.classic .lvlbox,body.classic .enh-only{display:none}.lvlbox{display:flex;al
 .modal{position:fixed;inset:0;background:rgba(10,8,13,.82);display:none;align-items:center;justify-content:center;padding:18px;z-index:50}.modal.open{display:flex}
 .mbox{background:#1c1920;border:1px solid #d4af37;border-radius:8px;padding:18px 22px;width:100%;max-width:680px;max-height:85vh;overflow-y:auto;display:flex;flex-direction:column;gap:12px}
 .ugrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}.uitem,.tcard,.sitem{background:#141217;border:1px solid #2a2530;border-radius:6px;padding:10px 12px;display:flex;flex-direction:column;gap:4px}
-.uitem{font-size:.9em;color:#8c8491}.uitem.on,.sitem.on{border-color:#4f7a53;color:#ede7de}.uitem.on .ulv,.sitem.on .ulv{color:#7ee081}
+.uitem{font-size:.9em;color:#8c8491;white-space:pre-line}.uitem.on,.sitem.on{border-color:#4f7a53;color:#ede7de}.uitem.on .ulv,.sitem.on .ulv{color:#7ee081}
 .sitem{flex-direction:row;justify-content:space-between;align-items:center;gap:12px;font-size:.9em}.sinfo{display:flex;flex-direction:column;gap:3px}
 .tcard{flex:1;justify-content:space-between;padding:12px}.tstat{display:flex;justify-content:space-between;border-top:1px solid #2a2530;padding-top:7px;color:#b8b0bd}
 .tact{display:flex;flex-direction:column;align-items:flex-start;gap:7px}.ttmr{font-family:monospace;font-size:.86em;color:#b8b0bd}
 .tbar{width:100%;height:5px;background:#1c1920;border:1px solid #352f3d;border-radius:3px;overflow:hidden}.tfill{height:100%;background:#5dade2;width:100%;transition:width .4s linear}
 .whead{display:flex;align-items:center;gap:14px;margin-bottom:12px}.wicon{width:76px;height:76px;padding:6px;background:#141217;color:#c4ccd4;border:1px solid #d4af37;border-radius:6px;display:flex;align-items:center;justify-content:center;font:700 14px/12px monospace;white-space:pre;flex-shrink:0}
-.winfo{flex:1;display:flex;flex-direction:column;gap:8px}.trow{display:flex;align-items:center;font-size:1.15em;font-weight:700}.wname{color:#fff;font-size:1.08em}
-.wrar{font-size:.76em;padding:2px 8px;background:#141217;border:1px solid;border-radius:4px;margin-top:4px;display:inline-block}
+.winfo{flex:1;display:flex;flex-direction:column;gap:6px}.wname{color:#fff;font-size:1.22em;font-weight:700}
+.wrar{font-size:.76em;padding:2px 8px;background:#141217;border:1px solid;border-radius:4px;align-self:flex-start}
 .prow,.pips{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.pip{width:clamp(13px,1.2vw,18px);height:8px;border:1px solid #6e6675}.pip.gold{background:#d4af37;border-color:#f5d76e}
 .row,.shead,.irow{display:flex;align-items:center;border-bottom:1px solid #2a2530;gap:8px}.shead{font-size:.84em;color:#b8b0bd;padding:6px 0}.row{height:46px}#list{height:276px}.irow{justify-content:space-between;padding:5px 0;font-size:.9em}
 .ival{display:inline-flex;align-items:baseline;justify-content:flex-end;gap:6px;font-family:monospace;flex-shrink:0}.ival b{min-width:3ch;text-align:right}
@@ -43,73 +43,137 @@ button,select{background:#292430;color:#ede7de;border:1px solid #4d4557;padding:
 .tsw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#8c8491;transition:.15s}
 .tog input:checked+.tsw{background:#292430;border-color:#d4af37}.tog input:checked+.tsw::after{transform:translateX(16px);background:#d4af37}body.dbg .tog{color:#d4af37}
 .ebox{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #2a2530;gap:8px}.ebox>div:first-child{display:flex;align-items:center;gap:8px;flex:1;min-width:0}#esel{width:min(100%,30ch);max-width:100%}
-.foot{display:flex;justify-content:flex-end;gap:10px;padding-top:12px}.logwrap{position:relative;flex:1;min-height:280px}.log{position:absolute;inset:0;background:#141217;border:1px solid #2a2530;overflow-y:auto;padding:10px;font:14px/1.45 monospace}
+.foot{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding-top:12px;flex-wrap:wrap}.logwrap{position:relative;flex:1;min-height:280px}.log{position:absolute;inset:0;background:#141217;border:1px solid #2a2530;overflow-y:auto;padding:10px;font:14px/1.45 monospace}
 body:not(.dbg) .do{display:none}.ver{font-size:.8em;color:#9a919e;margin-top:8px;font-family:monospace;text-align:right}.dstat b{color:#fff}
 @media(max-width:1040px){.toprow,.row3{flex-direction:column}.tboard,.card,.inv,.hist{width:100%;min-width:0}.card{order:1}.inv{order:2}.hist{order:3}.info ul,.ugrid{grid-template-columns:1fr}.log{position:static;height:200px}}
-@media(max-width:560px){body{padding:10px}.box{padding:12px}.row{height:auto;padding:6px 0;flex-wrap:wrap}#list{height:auto;min-height:280px}.nm{white-space:normal}.btns{width:100%}.foot button{flex:1}.inv #ilist{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.inv .sigil{grid-column:1/-1}.sitem{flex-direction:column;align-items:stretch}}
+@media(max-width:560px){body{padding:10px}.box{padding:12px}.row{height:auto;padding:6px 0;flex-wrap:wrap}#list{height:auto;min-height:280px}.nm{white-space:normal}.btns{width:100%}.foot button,.foot select{flex:1}.inv #ilist{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.inv .sigil{grid-column:1/-1}.sitem{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body class="classic">
 <div class="wrap" id="app"></div>
 
 <script>
-const SC={"Increased Slash Damage":[1,0],"to Strength Skill":[1,1],"Chance to Inflict: Bleed":[1,1],"Increased Bleed Damage":[4,1],"Crit Chance Increase":[2,1],"Crit Damage Bonus":[25,1],"Stamina Use Reduction":[3,1],"Increase Light Attack Damage":[4,1],"Increase Heavy Attack Damage":[4,1],"Vampiric Weapon":[2,1],"Mana Capacity":[10,1],"Mana Efficiency":[5,1]};
-const P=Object.keys(SC),G=i=>document.getElementById(i),el=(t,c,x)=>{let d=document.createElement(t);if(c)d.className=c;if(x!==undefined)d.textContent=x;return d};
-const RAR=[{n:"Uncommon",l:2,m:6,c:"#7ee081",w:15,xp:2,lo:1,hi:2},{n:"Rare",l:3,m:9,c:"#5dade2",w:20,xp:3,lo:1,hi:3},{n:"Epic",l:4,m:12,c:"#b87cff",w:30,xp:4,lo:1,hi:4},{n:"Legendary",l:5,m:15,c:"#d4af37",w:35,xp:5,lo:2,hi:5}];
-const UNLOCKS=[[10,"Efficient Dismantling: +1 bonus dust on salvage"],[25,"Controlled Swap: +5% Swap chance (from Fail)"],[40,"Exo Anchor: Halves Exo drain risk on Swap/Fail"],[50,"Sigil Scavenger: 20% Sigil recovery on Exo salvage"],[75,"Sigil Resonance: Exo Infusion costs 1 matching dust"],[100,"Grandmaster Overcap: +1 max tier"]];
-const SHOP=[{id:"ss",lv:10,cost:10,name:"Salvage Sense",desc:"5% chance to double dust received from salvaging"},{id:"cs",lv:25,cost:10,name:"Controlled Swap",desc:"+5% Swap chance (from Fail)"},{id:"xp",lv:50,cost:15,name:"Enhancing Focus",desc:"+2% Enhancement XP gained"},{id:"gm",lv:100,cost:100,name:"Grandmaster Overcap",desc:"+1 max tier"}];
-const fmt=(n,l)=>(l*SC[n][0])+(SC[n][1]?"%":""),sum=()=>st.reduce((a,b)=>a+(b.exo?0:b.v),0),shf=a=>a.sort(()=>Math.random()-.5);
+const SC={"Increased Slash Damage":{v:1,p:0},"to Strength Skill":{v:1,p:1},"Chance to Inflict: Bleed":{v:1,p:1},"Increased Bleed Damage":{v:4,p:1},"Crit Chance Increase":{v:2,p:1},"Crit Damage Bonus":{v:25,p:1},"Stamina Use Reduction":{v:3,p:1},"Increase Light Attack Damage":{v:4,p:1},"Increase Heavy Attack Damage":{v:4,p:1},"Vampiric Weapon":{v:2,p:1},"Mana Capacity":{v:10,p:1},"Mana Efficiency":{v:5,p:1}};
+const P=Object.keys(SC),sc=n=>Reflect.get(SC,n),G=i=>document.getElementById(i);
+const el=(t,c,x,a)=>{let d=document.createElement(t);if(c)d.className=c;if(typeof x==="string"||typeof x==="number")d.textContent=x;else if(x&&!a)a=x;if(a)Object.entries(a).forEach(([k,v])=>{if(k==="on")Object.entries(v).forEach(([ev,fn])=>d.addEventListener(ev,fn));else d.setAttribute(k,v)});return d};
+const RAR=Array.of({n:"Uncommon",l:2,m:6,c:"#7ee081",w:15,xp:2,lo:1,hi:2},{n:"Rare",l:3,m:9,c:"#5dade2",w:20,xp:3,lo:1,hi:3},{n:"Epic",l:4,m:12,c:"#b87cff",w:30,xp:4,lo:1,hi:4},{n:"Legendary",l:5,m:15,c:"#d4af37",w:35,xp:5,lo:2,hi:5});
+const SWORDS=Array.of({id:"copper",n:"Copper Sword",lv:1,col:"#d98a5f",dust:.6},{id:"iron",n:"Iron Sword",lv:15,col:"#b8c2cc",dust:.8},{id:"steel",n:"Steel Sword",lv:25,col:"#e2e8f0",dust:1},{id:"morion",n:"Morion Sword",lv:40,col:"#9b7ede",dust:1.35});
+const UNLOCKS=Array.of({lv:1,t:"Copper Sword Enhancing"},{lv:10,t:"Efficient Dismantling: +1 bonus dust on salvage"},{lv:15,t:"Iron Sword Enhancing"},{lv:20,t:"Controlled Swap: +5% Swap chance"},{lv:25,t:"Steel Sword Enhancing"},{lv:30,t:"Sigil Resonance: Exo Infusion costs 1 matching dust"},{lv:40,t:"Morion Sword Enhancing"},{lv:50,t:"Sigil Scavenger: 20% Sigil recovery on Exo salvage"},{lv:75,t:"Exo Anchor: Halves Exo drain risk"},{lv:100,t:"Grandmaster Overcap: +1 max tier"});
+const SHOP=Array.of({id:"ss",lv:10,cost:10,name:"Salvage Sense",desc:"5% chance to double dust received from salvaging"},{id:"cs",lv:25,cost:10,name:"Controlled Swap",desc:"+5% Swap chance (from Fail)"},{id:"xp",lv:50,cost:15,name:"Enhancing Focus",desc:"+2% Enhancement XP gained"},{id:"gm",lv:100,cost:100,name:"Grandmaster Overcap",desc:"+1 max tier"});
+const GUIDE=Array.of({k:"Tier Range:",v:" 1–4 standard, rare push to 5."},{k:"Risk:",v:" Higher points make it harder to push tiers higher."},{k:"Outcomes:",v:" Success (rises), Swap (rises, another drops), Fail (another drops)."},{k:"Exo:",v:" 1 Binding Sigil + 2 matching dust."},{k:"Salvage:",v:" Returns affix-specific dust scaled by rarity and metal."},{k:"Testing Note:",v:" Crafting quality outcomes are increased for the purpose of testing."});
+const fmt=(n,l)=>(l*sc(n).v)+(sc(n).p?"%":""),sum=()=>st.reduce((a,b)=>a+(b.exo?0:b.v),0),shf=a=>a.sort(()=>Math.random()-.5);
 const log=(t,c,o)=>{let d=el("div","",t);d.style.color=c;if(o)d.appendChild(el("span","do"," "+o));G("log").prepend(d)};
 const xpReq=lv=>Math.round(1030*(Math.pow(1.0972,lv-1)-1)),rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
 
-let mode="classic",st=[],bag=new Map([["Binding Sigil",10],...P.map(n=>[n,100])]),gn=new Map(),rar=RAR[3],used=0,totUsed=0,salvaged=0,lvl=1,xp=0,lastXp=0,coins=0,bought=new Map(),tMax=300,tLeft=300;
-let task={cnt:1,pts:6,aff:P[0],tlv:2,done:0,rew:1};
+let mode="classic",nextSwordId="copper",activeSword=SWORDS.at(2),st=Array.of(),bag=new Map(),gn=new Map(),rar=RAR.at(3),used=0,totUsed=0,salvaged=0,lvl=1,xp=0,lastXp=0,coins=0,bought=new Map(),tMax=300,tLeft=300;
+let task={cnt:1,pts:6,aff:P.at(0),tlv:2,done:0,rew:1};
+bag.set("Binding Sigil",10);P.forEach(n=>bag.set(n,100));
 
-G("app").innerHTML="<div class='box modebar'><b>⚔ Game Mode</b><div style='display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto'><button class='mbtn act' id='mClassic' onclick=\"setMode('classic')\">Enhancement Only</button><button class='mbtn' id='mEnh' onclick=\"setMode('enh')\">Enhancement Skill Expansion</button><label class='tog'><span>Debug</span><input type='checkbox' id='dbgTog' onchange=\"document.body.classList.toggle('dbg',this.checked);render()\"><span class='tsw'></span></label></div></div><div class='toprow'><div class='box info'><div><div class='hdr'><span>✧ Enhancement Guide</span></div><p style='margin:0'>Smart risk-taking and knowing when to push your luck.</p><ul><li><b>Tier Range:</b> 1–4 standard, rare push to 5.</li><li><b>Risk:</b> Higher points make it harder to push tiers higher.</li><li><b>Outcomes:</b> Success (rises), Swap (rises, another drops), Fail (another drops).</li><li><b>Exo:</b> 1 Binding Sigil + 2 matching dust.</li><li><b>Salvage:</b> Returns affix-specific dust scaled by rarity.</li><li><b>Testing Note:</b> Crafting quality outcomes are increased for the purpose of testing.</li></ul></div><div class='gbtns enh-only'><button onclick=\"openMod('mUnlocks')\">✦ Skill Unlocks</button><button onclick=\"openMod('mShop')\">⚔ Warden Training</button></div></div><div class='box tboard enh-only'><div class='hdr'><span>⚑ Task Board</span><span class='coins'>❖ <span id='wcoins'>0</span> Warden Coins</span></div><div class='tcard'><div style='line-height:1.4'><div id='tdesc'></div><div>Required Affix: <b style='color:#fff' id='taff'></b></div></div><div class='tstat'><span>Progress: <b id='tprog'>0 / 1</b></span><span>Reward: <b class='coins' id='trew'>+1 Warden Coin</b></span></div><div class='tact'><button id='tbtn' onclick='turnIn()'>Deliver Sword</button><span class='ttmr' id='ttmr'>New contract: 05:00</span><div class='tbar'><div class='tfill' id='tfill'></div></div></div></div></div></div><div class='row3'><div class='box hist'><div class='hdr'><span>↺ History</span></div><div class='logwrap'><div class='log' id='log'></div></div></div><div class='box card'><div class='hdr'><span>✦ Enhancing</span><div class='lvlbox' id='lvlbox'><span class='xpgain' id='xpg'></span><span id='lvltxt' style='font-weight:700'>Enhancement lvl: 1</span><div class='xpbar'><div class='xpfill' id='xpfill'></div></div></div></div><div class='whead'><div class='wicon' id='wicon'>    /|\n   // \n  //  \n \\X/  \no'    </div><div class='winfo'><div class='trow'><div><div class='wname'>Steel Sword</div><span class='wrar' id='ititle'>Legendary</span></div></div><div class='prow'><div class='pips' id='pips'></div><span style='font-size:.9em;color:#c9c1ce'><b id='sum'>0</b> / <b id='maxp'>15</b> points</span></div></div></div><div class='shead'><span style='width:38px;text-align:center'>Tier</span><span style='flex:1'>Enhancement</span><span style='width:72px;text-align:center'>Change</span><span style='min-width:138px;text-align:right'>Dust</span></div><div id='list'></div><div class='ebox'><div><span style='color:#d4af37;white-space:nowrap'>✦ Exo (+2):</span><select id='esel' onchange='render()'></select></div><div class='btns' id='ectrls'><button id='ebtn' onclick='exo()'>Infuse</button><span class='cnt' id='ecnt'>0</span></div></div><div class='foot'><button onclick='salvage()'>Salvage &amp; Craft New</button></div><div class='ver do' id='dinfo'></div></div><div class='box inv'><div class='hdr'><span>❖ Dust Storage</span><button class='do' onclick='dbgDust(100)'>+100 All Dust</button></div><div id='ilist'></div></div></div><div class='modal' id='mUnlocks'><div class='mbox'><div class='hdr'><span>✦ Skill Unlocks</span><div style='display:flex;align-items:center;gap:8px'><button class='do' onclick='dbgLvl(50)'>Set lvl 50</button><button class='do' onclick='dbgLvl(100)'>Set lvl 100</button><button onclick='closeMod()'>✕</button></div></div><div class='ugrid' id='ugrid'></div></div></div><div class='modal' id='mShop'><div class='mbox'><div class='hdr'><span>⚔ Warden Training</span><div style='display:flex;align-items:center;gap:10px'><button class='do' onclick='dbgCoins(100)'>+100 Coins</button><span class='coins'>❖ <span id='scoins'>0</span> Warden Coins</span><button onclick='closeMod()'>✕</button></div></div><div id='sgrid' style='display:flex;flex-direction:column;gap:8px'></div></div></div>";
-document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeMod()}));
-
+function buildUI(){
+  let app=G("app"),mb=el("div","box modebar"),mBtns=el("div","",{style:"display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto"});
+  let tog=el("label","tog"),chk=el("input","",{type:"checkbox",id:"dbgTog",on:{change:e=>{document.body.classList.toggle("dbg",e.target.checked);render()}}});
+  tog.append(el("span","","Debug"),chk,el("span","tsw"));
+  mBtns.append(el("button","mbtn act","Enhancement Only",{id:"mClassic",on:{click:()=>setMode("classic")}}),el("button","mbtn","Enhancement Skill Expansion",{id:"mEnh",on:{click:()=>setMode("enh")}}),tog);
+  mb.append(el("b","","⚔ Game Mode"),mBtns);
+  let top=el("div","toprow"),inf=el("div","box info"),infTop=el("div"),infH=el("div","hdr"),ul=el("ul");
+  infH.appendChild(el("span","","✧ Enhancement Guide"));
+  GUIDE.forEach(g=>{let li=el("li");li.append(el("b","",g.k),document.createTextNode(g.v));ul.appendChild(li)});
+  infTop.append(infH,el("p","","Smart risk-taking and knowing when to push your luck.",{style:"margin:0"}),ul);
+  let gb=el("div","gbtns enh-only");
+  gb.append(el("button","","✦ Skill Unlocks",{on:{click:()=>openMod("mUnlocks")}}),el("button","","⚔ Warden Training",{on:{click:()=>openMod("mShop")}}));
+  inf.append(infTop,gb);
+  let tb=el("div","box tboard enh-only"),tbH=el("div","hdr"),tbC=el("span","coins"),tc=el("div","tcard"),tcTop=el("div","",{style:"line-height:1.4"}),tcReq=el("div");
+  tbC.append(document.createTextNode("❖ "),el("span","","0",{id:"wcoins"}),document.createTextNode(" Warden Coins"));
+  tbH.append(el("span","","⚑ Task Board"),tbC);
+  tcReq.append(document.createTextNode("Required Affix: "),el("b","",{id:"taff",style:"color:#fff"}));
+  tcTop.append(el("div","",{id:"tdesc"}),tcReq);
+  let ts=el("div","tstat"),ts1=el("span"),ts2=el("span");
+  ts1.append(document.createTextNode("Progress: "),el("b","","0 / 1",{id:"tprog"}));
+  ts2.append(document.createTextNode("Reward: "),el("b","coins","+1 Warden Coin",{id:"trew"}));
+  ts.append(ts1,ts2);
+  let ta=el("div","tact"),tbar=el("div","tbar");
+  tbar.appendChild(el("div","tfill","",{id:"tfill"}));
+  ta.append(el("button","","Deliver Sword",{id:"tbtn",on:{click:turnIn}}),el("span","ttmr","New contract: 05:00",{id:"ttmr"}),tbar);
+  tc.append(tcTop,ts,ta);tb.append(tbH,tc);top.append(inf,tb);
+  let r3=el("div","row3"),hb=el("div","box hist"),hh=el("div","hdr"),lw=el("div","logwrap");
+  hh.appendChild(el("span","","↺ History"));lw.appendChild(el("div","log","",{id:"log"}));hb.append(hh,lw);
+  let cb=el("div","box card"),ch=el("div","hdr"),lb=el("div","lvlbox","",{id:"lvlbox"}),xpb=el("div","xpbar");
+  xpb.appendChild(el("div","xpfill","",{id:"xpfill"}));
+  lb.append(el("span","xpgain","",{id:"xpg"}),el("span","","Enhancement lvl: 1",{id:"lvltxt",style:"font-weight:700"}),xpb);
+  ch.append(el("span","","✦ Enhancing"),lb);
+  let wh=el("div","whead"),wi=el("div","wicon","    /|\n   // \n  //  \n \\X/  \no'    ",{id:"wicon"}),winf=el("div","winfo");
+  let pr=el("div","prow"),prT=el("span","",{style:"font-size:.9em;color:#c9c1ce"});
+  prT.append(el("b","","0",{id:"sum"}),document.createTextNode(" / "),el("b","","15",{id:"maxp"}),document.createTextNode(" points"));
+  pr.append(el("div","pips","",{id:"pips"}),prT);winf.append(el("div","wname","Steel Sword",{id:"wname"}),el("span","wrar","Legendary",{id:"ititle"}),pr);wh.append(wi,winf);
+  let sh=el("div","shead");
+  sh.append(el("span","","Tier",{style:"width:38px;text-align:center"}),el("span","","Enhancement",{style:"flex:1"}),el("span","","Change",{style:"width:72px;text-align:center"}),el("span","","Dust",{style:"min-width:138px;text-align:right"}));
+  let eb=el("div","ebox"),ebL=el("div"),ebR=el("div","btns","",{id:"ectrls"});
+  ebL.append(el("span","","✦ Exo (+2):",{style:"color:#d4af37;white-space:nowrap"}),el("select","",{id:"esel",on:{change:render}}));
+  ebR.append(el("button","","Infuse",{id:"ebtn",on:{click:exo}}),el("span","cnt","0",{id:"ecnt"}));
+  eb.append(ebL,ebR);
+  let ft=el("div","foot");ft.append(el("select","enh-only","",{id:"wsel",title:"Next Sword to Forge",on:{change:e=>setNextSword(e.target.value)}}),el("button","","Salvage & Craft New",{on:{click:salvage}}));
+  cb.append(ch,wh,sh,el("div","",{id:"list"}),eb,ft,el("div","ver do","",{id:"dinfo"}));
+  let ib=el("div","box inv"),ih=el("div","hdr");
+  ih.append(el("span","","❖ Dust Storage"),el("button","do","+100 All Dust",{on:{click:()=>dbgDust(100)}}));
+  ib.append(ih,el("div","",{id:"ilist"}));r3.append(hb,cb,ib);
+  let mU=el("div","modal","",{id:"mUnlocks"}),mUb=el("div","mbox"),mUh=el("div","hdr"),mUc=el("div","",{style:"display:flex;align-items:center;gap:8px"});
+  mUc.append(el("button","do","Set lvl 50",{on:{click:()=>dbgLvl(50)}}),el("button","do","Set lvl 100",{on:{click:()=>dbgLvl(100)}}),el("button","","✕",{on:{click:closeMod}}));
+  mUh.append(el("span","","✦ Skill Unlocks"),mUc);mUb.append(mUh,el("div","ugrid","",{id:"ugrid"}));mU.append(mUb);
+  let mS=el("div","modal","",{id:"mShop"}),mSb=el("div","mbox"),mSh=el("div","hdr"),mSc=el("div","",{style:"display:flex;align-items:center;gap:10px"}),mSp=el("span","coins");
+  mSp.append(document.createTextNode("❖ "),el("span","","0",{id:"scoins"}),document.createTextNode(" Warden Coins"));
+  mSc.append(el("button","do","+100 Coins",{on:{click:()=>dbgCoins(100)}}),mSp,el("button","","✕",{on:{click:closeMod}}));
+  mSh.append(el("span","","⚔ Warden Training"),mSc);mSb.append(mSh,el("div","",{id:"sgrid",style:"display:flex;flex-direction:column;gap:8px"}));mS.append(mSb);
+  app.append(mb,top,r3,mU,mS);
+  Array.of(mU,mS).forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeMod()}));
+}
+const queuedSword=()=>mode==="classic"?SWORDS.at(2):(SWORDS.find(s=>s.id===nextSwordId&&lvl>=s.lv)||SWORDS.at(0));
 const perk=r=>mode==="enh"&&lvl>=r,hasTrain=id=>mode==="enh"&&bought.has(id),maxPts=()=>rar.m,maxTier=()=>5+(perk(100)?1:0)+(hasTrain("gm")?1:0);
 const canSwap=sk=>st.some(x=>x.id!==sk&&(x.exo?x.v>0:x.v>1));
 const openMod=id=>{closeMod();G(id).classList.add("open");render()},closeMod=()=>document.querySelectorAll(".modal").forEach(m=>m.classList.remove("open"));
 const dbgCoins=n=>{coins+=n;log("Debug: +"+n+" Warden Coins","#f5d76e");render()};
 const dbgLvl=n=>{lvl=n;xp=xpReq(n);lastXp=0;log("Debug: Set Enhancement lvl to "+n,"#d4af37");render()};
 const dbgDust=n=>{P.forEach(k=>bag.set(k,bag.get(k)+n));log("Debug: +"+n+" to all Dust","#7ee081");render()};
+function setNextSword(id){let s=SWORDS.find(x=>x.id===id);if(!s||lvl<s.lv)return;nextSwordId=id;render()}
 function buyTrain(id){let it=SHOP.find(x=>x.id===id);if(!it||bought.has(id)||lvl<it.lv||coins<it.cost)return;coins-=it.cost;bought.set(id,1);log("Purchased Training: "+it.name,"#f5d76e");render()}
 function updTmr(){G("ttmr").textContent="New contract: "+String(Math.floor(tLeft/60)).padStart(2,"0")+":"+String(tLeft%60).padStart(2,"0");G("tfill").style.width=Math.max(0,Math.round(tLeft/tMax*100))+"%"}
-function newTask(r){let tp=Math.random(),cnt,tlv,pts,rew;if(.3>tp){cnt=rnd(3,5);tlv=2;pts=rnd(5,8);rew=cnt===5?3:cnt===4?2:rnd(1,2)}else if(.6>tp){cnt=rnd(1,2);tlv=rnd(2,3);pts=rnd(8,11);rew=cnt===2&&pts>=10?3:2}else if(.85>tp){cnt=rnd(1,2);tlv=4;pts=rnd(11,13);rew=cnt===2||pts>=13?4:3}else{cnt=1;tlv=rnd(4,5);pts=tlv===5?rnd(13,15):rnd(14,15);rew=tlv===5&&pts>=14?5:4}task={cnt,pts,aff:P[rnd(0,P.length-1)],tlv,done:0,rew};tLeft=tMax;if(r)render()}
+function newTask(r){let tp=Math.random(),cnt,tlv,pts,rew;if(.3>tp){cnt=rnd(3,5);tlv=2;pts=rnd(5,8);rew=cnt===5?3:cnt===4?2:rnd(1,2)}else if(.6>tp){cnt=rnd(1,2);tlv=rnd(2,3);pts=rnd(8,11);rew=cnt===2&&pts>=10?3:2}else if(.85>tp){cnt=rnd(1,2);tlv=4;pts=rnd(11,13);rew=cnt===2||pts>=13?4:3}else{cnt=1;tlv=rnd(4,5);pts=tlv===5?rnd(13,15):rnd(14,15);rew=tlv===5&&pts>=14?5:4}task={cnt,pts,aff:P.at(rnd(0,P.length-1)),tlv,done:0,rew};tLeft=tMax;if(r)render()}
 function tick(){if(mode==="enh"){tLeft--;if(1>tLeft){log("Task Board refreshed with a new contract","#b8b0bd");newTask(1)}else updTmr()}}
 const canTurnIn=()=>mode==="enh"&&sum()>=task.pts&&st.some(s=>s.n===task.aff&&s.v>=task.tlv);
 function turnIn(){if(!canTurnIn())return;task.done++;log("Contract Progress: Delivered sword ("+task.done+"/"+task.cnt+")","#5dade2");if(task.done>=task.cnt){coins+=task.rew;log("Contract Complete! +"+task.rew+" Warden Coin"+(task.rew>1?"s":""),"#f5d76e");newTask(0)}craft(0)}
-function setMode(m){mode=m;document.body.classList.toggle("classic",m==="classic");G("mClassic").classList.toggle("act",m==="classic");G("mEnh").classList.toggle("act",m==="enh");closeMod();render()}
+function setMode(m){mode=m;document.body.classList.toggle("classic",m==="classic");G("mClassic").classList.toggle("act",m==="classic");G("mEnh").classList.toggle("act",m==="enh");closeMod();craft(0)}
 function addXp(a){if(mode!=="enh")return;if(a>0&&hasTrain("xp"))a=Math.max(1,Math.round(a*1.02));lastXp=a;if(a>0&&100>lvl){xp+=a;while(100>lvl&&xp>=xpReq(lvl+1)){lvl++;log("Level Up! Enhancement lvl: "+lvl,"#d4af37")}if(lvl>=100)xp=xpReq(100)}}
-function getOdds(tot,isExo,v4,over,sk,t3){let mx=maxPts(),b=rar.l,ld=Math.min(Math.max((tot-b)/(mx-b),0),1),cs=isExo?.34-ld*.28:.68-ld*.64,ns=isExo?.24-ld*.06:.2+ld*.24-ld*ld*.26;if(tot>=mx){cs=isExo?.06:.03;ns=isExo?.18:.15}if(v4){cs*=.5;ns*=.7}if(over){cs*=.5;ns*=.65}cs=Math.max(over?.01:.02,cs);ns=Math.max(.06,Math.min(ns,.95-cs));if(ld>.35&&cs>=ns)ns=Math.min(.95-cs,cs+.06);let a=Math.round(cs*100),c=Math.round(ns*100);let sw=(perk(25)?5:0)+(hasTrain("cs")?5:0);if(sw)c+=Math.min(sw,100-a-c);if(t3){a=Math.max(1,Math.round(a/3));c=Math.max(1,Math.round(c/3))}if(!canSwap(sk))c=0;return{a,b:c,c:100-a-c}}
-function craft(c){used=0;let r=Math.random()*100;for(let x of RAR){if(x.w>r){rar=x;break}r-=x.w}let pk=shf([...P]).slice(0,rar.l);st=pk.map((n,i)=>({id:"s"+i,n,v:rnd(1,2),exo:0,c:0}));G("esel").innerHTML="<option value='' disabled selected>Select</option>"+P.filter(n=>!pk.includes(n)).sort().map(n=>"<option value='"+n+"'>"+n+"</option>").join("");if(c){gn.clear();lastXp=0;G("log").innerHTML=""}log("Crafted Steel Sword, "+rar.n,rar.c);render()}
-function salvage(){salvaged++;gn.clear();let p=[],sxp=rar.xp,hadExo=st.some(s=>s.exo),dbl=hasTrain("ss")&&.05>Math.random();st.forEach(s=>{if(s.v>0){let y=perk(10)?1:0;for(let i=0;s.v>i;i++)y+=rnd(rar.lo,rar.hi);if(dbl)y*=2;bag.set(s.n,bag.get(s.n)+y);gn.set(s.n,y);p.push("+"+y+" "+s.n)}});if(hadExo&&perk(50)&&.2>Math.random()){bag.set("Binding Sigil",bag.get("Binding Sigil")+1);p.push("+1 Binding Sigil")}log("Salvaged"+(dbl?" (2x!)":"")+": "+(p.join(", ")||"None"),"#fff");craft(0);addXp(sxp);render()}
-function drain(h,sk){let lost=new Map(),ew=perk(40)?5:10;for(let i=0;h>i;i++){let pool=st.filter(x=>x.id!==sk&&(x.exo?x.v>0:x.v>1));if(!pool.length)break;let w=pool.map(x=>x.exo?ew:x.v>=5?4:1),r=Math.random()*w.reduce((a,b)=>a+b,0),pk=pool[0];for(let j=0;pool.length>j;j++){if(w[j]>r){pk=pool[j];break}r-=w[j]}pk.v--;pk.c--;lost.set(pk.n,(lost.get(pk.n)||0)+1)}st=st.filter(s=>!s.exo||s.v>0);let dr=[...lost.entries()].map(e=>"-"+fmt(e[0],e[1])+" "+e[0]);return dr.length?" ("+dr.join(", ")+")":""}
+function getOdds(tot,isExo,v4,over,sk,t3){let mx=maxPts(),b=rar.l,ld=Math.min(Math.max((tot-b)/(mx-b),0),1),cs=isExo?.34-ld*.28:.68-ld*.64,ns=isExo?.24-ld*.06:.2+ld*.24-ld*ld*.26;if(tot>=mx){cs=isExo?.06:.03;ns=isExo?.18:.15}if(v4){cs*=.5;ns*=.7}if(over){cs*=.5;ns*=.65}cs=Math.max(over?.01:.02,cs);ns=Math.max(.06,Math.min(ns,.95-cs));if(ld>.35&&cs>=ns)ns=Math.min(.95-cs,cs+.06);let a=Math.round(cs*100),c=Math.round(ns*100);let sw=(perk(20)?5:0)+(hasTrain("cs")?5:0);if(sw)c+=Math.min(sw,100-a-c);if(t3){a=Math.max(1,Math.round(a/3));c=Math.max(1,Math.round(c/3))}if(!canSwap(sk))c=0;return{a,b:c,c:100-a-c}}
+function craft(c){used=0;activeSword=queuedSword();let r=Math.random()*100;for(let x of RAR){if(x.w>r){rar=x;break}r-=x.w}let pk=shf(Array.from(P)).slice(0,rar.l);st=pk.map((n,i)=>({id:"s"+i,n,v:rnd(1,2),exo:0,c:0}));let es=G("esel");es.innerHTML="";es.appendChild(el("option","","Select",{value:"",disabled:"true",selected:"true"}));P.filter(n=>!pk.includes(n)).sort().forEach(n=>es.appendChild(el("option","",n,{value:n})));if(c){gn.clear();lastXp=0;G("log").innerHTML=""}log("Crafted "+activeSword.n+", "+rar.n,rar.c);render()}
+function salvage(){salvaged++;gn.clear();let p=Array.of(),sxp=rar.xp,hadExo=st.some(s=>s.exo),dbl=hasTrain("ss")&&.05>Math.random(),dm=activeSword.dust;st.forEach(s=>{if(s.v>0){let y=perk(10)?1:0;for(let i=0;s.v>i;i++)y+=rnd(rar.lo,rar.hi);y=Math.max(1,Math.round(y*dm));if(dbl)y*=2;bag.set(s.n,bag.get(s.n)+y);gn.set(s.n,y);p.push("+"+y+" "+s.n)}});if(hadExo&&perk(50)&&.2>Math.random()){bag.set("Binding Sigil",bag.get("Binding Sigil")+1);p.push("+1 Binding Sigil")}log("Salvaged"+(dbl?" (2x!)":"")+": "+(p.join(", ")||"None"),"#fff");craft(0);addXp(sxp);render()}
+function drain(h,sk){let lost=new Map(),ew=perk(75)?5:10;for(let i=0;h>i;i++){let pool=st.filter(x=>x.id!==sk&&(x.exo?x.v>0:x.v>1));if(!pool.length)break;let w=pool.map(x=>x.exo?ew:x.v>=5?4:1),r=Math.random()*w.reduce((a,b)=>a+b,0),pk=pool.at(0);for(let j=0;pool.length>j;j++){if(w.at(j)>r){pk=pool.at(j);break}r-=w.at(j)}pk.v--;pk.c--;lost.set(pk.n,(lost.get(pk.n)||0)+1)}st=st.filter(s=>!s.exo||s.v>0);let dr=Array.from(lost.entries()).map(e=>"-"+fmt(e.at(0),e.at(1))+" "+e.at(0));return dr.length?" ("+dr.join(", ")+")":""}
 function mage(id,p){let s=st.find(x=>x.id===id),tot=sum(),mx=maxPts(),mt=maxTier();if(!s||s.exo||p>bag.get(s.n)||s.v+p>mt)return;st.forEach(x=>x.c=0);gn.clear();bag.set(s.n,bag.get(s.n)-p);used+=p;totUsed+=p;let od=getOdds(tot,0,s.v>=4,s.v+p>=6,s.id,p===3),o="("+od.a+"%/"+od.b+"%/"+od.c+"%)",r=Math.random(),ld=Math.min(Math.max((tot-rar.l)/(mx-rar.l),0),1),bx=(p===3?10:3)*Math.min(5,1+ld*4+(p===1&&s.v>=4?.75:0));if(od.a/100>r){s.v+=p;s.c=p;addXp(Math.round(bx*3));log("[Success] +"+fmt(s.n,p)+" "+s.n,"#7ee081",o)}else if(od.b>0&&(od.a+od.b)/100>r){s.v+=p;s.c=p;addXp(Math.round(bx));log("[Swap] +"+fmt(s.n,p)+" "+s.n+drain(p,s.id),"#fff",o)}else{addXp(0);log("[Fail] +"+fmt(s.n,p)+" "+s.n+drain(p,s.id),"#ff7675",o)}render()}
-function exo(){let n=G("esel").value,cost=perk(75)?1:2;if(st.some(s=>s.exo)||!n||cost>bag.get(n)||1>bag.get("Binding Sigil"))return;let tot=sum(),mx=maxPts();st.forEach(x=>x.c=0);gn.clear();bag.set(n,bag.get(n)-cost);bag.set("Binding Sigil",bag.get("Binding Sigil")-1);used+=cost;totUsed+=cost;let od=getOdds(tot,1,0,0,"exo",0),o="("+od.a+"%/"+od.b+"%/"+od.c+"%)",r=Math.random(),ld=Math.min(Math.max((tot-rar.l)/(mx-rar.l),0),1),bx=6*(1+ld*4);if(od.a/100>r){st.push({id:"exo",n,v:2,exo:1,c:2});addXp(Math.round(bx*3));log("[Success] EXO +"+fmt(n,2)+" "+n,"#7ee081",o)}else if(od.b>0&&(od.a+od.b)/100>r){st.push({id:"exo",n,v:2,exo:1,c:2});addXp(Math.round(bx));log("[Swap] EXO +"+fmt(n,2)+" "+n+drain(3,"exo"),"#fff",o)}else{addXp(0);log("[Fail] Exo "+n+drain(3,""),"#ff7675",o)}render()}
+function exo(){let n=G("esel").value,cost=perk(30)?1:2;if(st.some(s=>s.exo)||!n||cost>bag.get(n)||1>bag.get("Binding Sigil"))return;let tot=sum(),mx=maxPts();st.forEach(x=>x.c=0);gn.clear();bag.set(n,bag.get(n)-cost);bag.set("Binding Sigil",bag.get("Binding Sigil")-1);used+=cost;totUsed+=cost;let od=getOdds(tot,1,0,0,"exo",0),o="("+od.a+"%/"+od.b+"%/"+od.c+"%)",r=Math.random(),ld=Math.min(Math.max((tot-rar.l)/(mx-rar.l),0),1),bx=6*(1+ld*4);if(od.a/100>r){st.push({id:"exo",n,v:2,exo:1,c:2});addXp(Math.round(bx*3));log("[Success] EXO +"+fmt(n,2)+" "+n,"#7ee081",o)}else if(od.b>0&&(od.a+od.b)/100>r){st.push({id:"exo",n,v:2,exo:1,c:2});addXp(Math.round(bx));log("[Swap] EXO +"+fmt(n,2)+" "+n+drain(3,"exo"),"#fff",o)}else{addXp(0);log("[Fail] Exo "+n+drain(3,""),"#ff7675",o)}render()}
 function render(){
-let cur=sum(),mx=maxPts(),mn=rar.l,mt=maxTier(),ti=G("ititle"),dbg=document.body.classList.contains("dbg");
-G("dbgTog").checked=dbg;G("wcoins").textContent=G("scoins").textContent=coins;
-G("tdesc").innerHTML="Deliver <b>"+task.cnt+"</b> Steel Sword"+(task.cnt>1?"s":"")+" with <b>"+task.pts+"+</b> points";
-G("taff").textContent="T"+task.tlv+" "+task.aff;G("tprog").textContent=task.done+" / "+task.cnt;G("trew").textContent="+"+task.rew+" Warden Coin"+(task.rew>1?"s":"");G("tbtn").disabled=!canTurnIn();updTmr();
-G("ugrid").innerHTML=UNLOCKS.map(u=>"<div class='uitem"+(lvl>=u[0]?" on":"")+"'><span class='ulv'>lvl "+u[0]+(lvl>=u[0]?" ✓":"")+"</span><span>"+u[1]+"</span></div>").join("");
-G("sgrid").innerHTML=SHOP.map(it=>{let on=bought.has(it.id),ok=!on&&lvl>=it.lv&&coins>=it.cost;return"<div class='sitem"+(on?" on":"")+"'><div class='sinfo'><span class='ulv'>lvl "+it.lv+" • <span class='coins'>❖ "+it.cost+" Coins</span></span><b>"+it.name+"</b><span style='color:#c9c1ce'>"+it.desc+"</span></div><button "+(ok?"":"disabled")+" onclick=\"buyTrain('"+it.id+"')\">"+(on?"Purchased ✓":lvl>=it.lv?"Buy ("+it.cost+")":"Requires lvl "+it.lv)+"</button></div>"}).join("");
-ti.textContent=rar.n;ti.style.color=ti.style.borderColor=G("wicon").style.borderColor=rar.c;G("sum").textContent=cur;G("maxp").textContent=mx;
-let cf=xpReq(lvl),nf=lvl>=100?cf:xpReq(lvl+1),pct=lvl>=100?100:Math.min(100,Math.max(0,Math.round(((xp-cf)/(nf-cf))*100)));
-G("xpg").textContent=lastXp>0?"+"+lastXp.toLocaleString()+" XP":"";G("lvltxt").textContent="Enhancement lvl: "+lvl;G("xpfill").style.width=pct+"%";G("lvlbox").title=lvl>=100?"Max Level (100)":xp.toLocaleString()+" / "+nf.toLocaleString()+" XP";
-G("dinfo").innerHTML="<div class='dstat'>Runes: <b>"+used+"</b> (Total: <b>"+totUsed+"</b>) | Salvaged: <b>"+salvaged+"</b>"+(mode==="enh"?" | XP: <b>"+xp.toLocaleString()+" / "+nf.toLocaleString()+"</b>":"")+"</div>v131 — Rephrased Risk guide bullet";
-let t=Math.min(Math.max((cur-mn)/Math.max(mx-1-mn,1),0),1),h=.5>t?130-t*204:28-(t-.5)*56,col="hsl("+Math.round(h)+","+Math.round(68+t*22)+"%,50%)",pips=G("pips");pips.innerHTML="";
-for(let i=0;Math.max(mx,cur)>i;i++){let p=el("div","pip");if(cur>i){if(cur>=mx)p.classList.add("gold");else p.style.background=p.style.borderColor=col}pips.appendChild(p)}
-let en=G("esel").value,exL=en?bag.get(en):0,sl=bag.get("Binding Sigil"),ec=perk(75)?1:2,eo=getOdds(cur,1,0,0,"exo",0);
-G("ectrls").style.visibility=en?"visible":"hidden";G("ecnt").textContent=exL;G("ebtn").textContent=dbg?"Infuse ("+eo.a+"/"+eo.b+"/"+eo.c+")":"Infuse";G("ebtn").disabled=st.some(s=>s.exo)||!en||ec>exL||1>sl;
-let ls=G("list");ls.innerHTML="";
-st.forEach(s=>{let rc=bag.get(s.n),row=el("div","row"+(!s.exo&&s.v>=5?" over":"")),dt=s.c>0?"+"+fmt(s.n,s.c):0>s.c?"-"+fmt(s.n,-s.c):"";row.append(el("span","tier",s.v),el("span","nm"+(s.exo?" exo":""),"+"+fmt(s.n,s.v)+" "+s.n),el("span",s.c>0?"chg pos":0>s.c?"chg neg":"chg",dt));let bt=el("div","btns");if(!s.exo){let o1=getOdds(cur,0,s.v>=4,s.v+1>=6,s.id,0),o3=getOdds(cur,0,s.v>=4,s.v+3>=6,s.id,1),b1=el("button","",dbg?"+1 ("+o1.a+"/"+o1.b+"/"+o1.c+")":"+1"),b3=el("button","",dbg?"+3 ("+o3.a+"/"+o3.b+"/"+o3.c+")":"+3");b1.disabled=s.v+1>mt||1>rc;b3.disabled=s.v+3>mt||3>rc;b1.onclick=()=>mage(s.id,1);b3.onclick=()=>mage(s.id,3);bt.append(b1,b3,el("span","cnt",rc))}row.appendChild(bt);ls.appendChild(row)});
-G("ilist").innerHTML="<div class='irow sigil'><span>Binding Sigil</span><span class='ival'><b>"+sl+"</b></span></div>"+[...P].sort().map(n=>"<div class='irow'><span>"+n+"</span><span class='ival'>"+(gn.get(n)?"<span class='gain'>+"+gn.get(n)+"</span>":"")+"<b>"+bag.get(n)+"</b></span></div>").join("");
+  let cur=sum(),mx=maxPts(),mn=rar.l,mt=maxTier(),ti=G("ititle"),qsw=queuedSword(),dbg=document.body.classList.contains("dbg");
+  G("dbgTog").checked=dbg;G("wcoins").textContent=G("scoins").textContent=coins;G("wname").textContent=activeSword.n;G("wicon").style.color=activeSword.col;
+  let ws=G("wsel");ws.innerHTML="";SWORDS.forEach(s=>{let a={value:s.id};if(s.id===qsw.id)a.selected="true";if(lvl<s.lv)a.disabled="true";ws.appendChild(el("option","",s.n+(lvl<s.lv?" (lvl "+s.lv+")":""),a))});
+  let td=G("tdesc");td.innerHTML="";td.append(document.createTextNode("Deliver "),el("b","",task.cnt),document.createTextNode(" Sword"+(task.cnt>1?"s":"")+" with "),el("b","",task.pts+"+"),document.createTextNode(" points"));
+  G("taff").textContent="T"+task.tlv+" "+task.aff;G("tprog").textContent=task.done+" / "+task.cnt;G("trew").textContent="+"+task.rew+" Warden Coin"+(task.rew>1?"s":"");G("tbtn").disabled=!canTurnIn();updTmr();
+  let ug=G("ugrid");ug.innerHTML="";UNLOCKS.forEach(u=>{let d=el("div","uitem"+(lvl>=u.lv?" on":""));d.append(el("span","ulv","Level "+u.lv+(lvl>=u.lv?" ✓":"")),el("span","",u.t));ug.appendChild(d)});
+  let sg=G("sgrid");sg.innerHTML="";SHOP.forEach(it=>{let on=bought.has(it.id),ok=!on&&lvl>=it.lv&&coins>=it.cost,d=el("div","sitem"+(on?" on":"")),inf=el("div","sinfo"),lv=el("span","ulv");lv.append(document.createTextNode("Level "+it.lv+" • "),el("span","coins","❖ "+it.cost+" Coins"));inf.append(lv,el("b","",it.name),el("span","",it.desc,{style:"color:#c9c1ce"}));let btn=el("button","",on?"Purchased ✓":lvl>=it.lv?"Buy ("+it.cost+")":"Requires level "+it.lv,{on:{click:()=>buyTrain(it.id)}});if(!ok)btn.disabled=true;d.append(inf,btn);sg.appendChild(d)});
+  ti.textContent=rar.n;ti.style.color=ti.style.borderColor=G("wicon").style.borderColor=rar.c;G("sum").textContent=cur;G("maxp").textContent=mx;
+  let cf=xpReq(lvl),nf=lvl>=100?cf:xpReq(lvl+1),pct=lvl>=100?100:Math.min(100,Math.max(0,Math.round(((xp-cf)/(nf-cf))*100)));
+  G("xpg").textContent=lastXp>0?"+"+lastXp.toLocaleString()+" XP":"";G("lvltxt").textContent="Enhancement lvl: "+lvl;G("xpfill").style.width=pct+"%";G("lvlbox").title=lvl>=100?"Max Level (100)":xp.toLocaleString()+" / "+nf.toLocaleString()+" XP";
+  let di=G("dinfo");di.innerHTML="";let ds=el("div","dstat");ds.append(document.createTextNode("Runes: "),el("b","",used),document.createTextNode(" (Total: "),el("b","",totUsed),document.createTextNode(") | Salvaged: "),el("b","",salvaged));if(mode==="enh")ds.append(document.createTextNode(" | XP: "),el("b","",xp.toLocaleString()+" / "+nf.toLocaleString()));di.append(ds,document.createTextNode("v138 — Renamed Warden Training level labels to 'Level' and 'Requires level X'"));
+  let t=Math.min(Math.max((cur-mn)/Math.max(mx-1-mn,1),0),1),h=.5>t?130-t*204:28-(t-.5)*56,col="hsl("+Math.round(h)+","+Math.round(68+t*22)+"%,50%)",pips=G("pips");pips.innerHTML="";
+  for(let i=0;Math.max(mx,cur)>i;i++){let p=el("div","pip");if(cur>i){if(cur>=mx)p.classList.add("gold");else p.style.background=p.style.borderColor=col}pips.appendChild(p)}
+  let en=G("esel").value,exL=en?bag.get(en):0,sl=bag.get("Binding Sigil"),ec=perk(30)?1:2,eo=getOdds(cur,1,0,0,"exo",0);
+  G("ectrls").style.visibility=en?"visible":"hidden";G("ecnt").textContent=exL;G("ebtn").textContent=dbg?"Infuse ("+eo.a+"/"+eo.b+"/"+eo.c+")":"Infuse";G("ebtn").disabled=st.some(s=>s.exo)||!en||ec>exL||1>sl;
+  let ls=G("list");ls.innerHTML="";
+  st.forEach(s=>{let rc=bag.get(s.n),row=el("div","row"+(!s.exo&&s.v>=5?" over":"")),dt=s.c>0?"+"+fmt(s.n,s.c):0>s.c?"-"+fmt(s.n,-s.c):"";row.append(el("span","tier",s.v),el("span","nm"+(s.exo?" exo":""),"+"+fmt(s.n,s.v)+" "+s.n),el("span",s.c>0?"chg pos":0>s.c?"chg neg":"chg",dt));let bt=el("div","btns");if(!s.exo){let o1=getOdds(cur,0,s.v>=4,s.v+1>=6,s.id,0),o3=getOdds(cur,0,s.v>=4,s.v+3>=6,s.id,1),b1=el("button","",dbg?"+1 ("+o1.a+"/"+o1.b+"/"+o1.c+")":"+1",{on:{click:()=>mage(s.id,1)}}),b3=el("button","",dbg?"+3 ("+o3.a+"/"+o3.b+"/"+o3.c+")":"+3",{on:{click:()=>mage(s.id,3)}});b1.disabled=s.v+1>mt||1>rc;b3.disabled=s.v+3>mt||3>rc;bt.append(b1,b3,el("span","cnt",rc))}row.appendChild(bt);ls.appendChild(row)});
+  let il=G("ilist");il.innerHTML="";let sr=el("div","irow sigil"),sv=el("span","ival");sv.appendChild(el("b","",sl));sr.append(el("span","","Binding Sigil"),sv);il.appendChild(sr);
+  Array.from(P).sort().forEach(n=>{let ir=el("div","irow"),iv=el("span","ival");if(gn.get(n))iv.appendChild(el("span","gain","+"+gn.get(n)));iv.appendChild(el("b","",bag.get(n)));ir.append(el("span","",n),iv);il.appendChild(ir)});
 }
-setInterval(tick,1000);newTask(0);craft(1);
+buildUI();setInterval(tick,1000);newTask(0);craft(1);
 </script>
 </body>
 </html>
+
+
 
 
